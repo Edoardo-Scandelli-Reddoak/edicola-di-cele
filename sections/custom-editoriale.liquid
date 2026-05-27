@@ -1,0 +1,174 @@
+{%- comment -%}
+  custom-editoriale.liquid
+  Blocco editoriale: immagine grande affiancata a un testo di racconto del brand.
+  Immagine da file in /assets. Posizione immagine (sinistra/destra) configurabile.
+{%- endcomment -%}
+
+{%- liquid
+  assign img_a_destra = false
+  if section.settings.posizione_immagine == 'destra'
+    assign img_a_destra = true
+  endif
+-%}
+
+{%- style -%}
+  #custom-editoriale-{{ section.id }} {
+    background-color: {{ section.settings.colore_sfondo }};
+    padding: 6rem 5rem;
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 130rem;
+    margin: 0 auto;
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__media {
+    order: {% if img_a_destra %}2{% else %}1{% endif %};
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__testo {
+    order: {% if img_a_destra %}1{% else %}2{% endif %};
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__sopratitolo {
+    font-family: var(--font-corpo);
+    font-size: 1.2rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--colore-accento);
+    margin: 0 0 1.4rem;
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__titolo {
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 4vw, 4.6rem);
+    line-height: 1.12;
+    color: var(--colore-primario);
+    margin: 0 0 2rem;
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__corpo {
+    font-family: var(--font-corpo);
+    font-size: 1.6rem;
+    line-height: 1.75;
+    color: var(--colore-testo);
+  }
+  #custom-editoriale-{{ section.id }} .custom-editoriale__corpo p { margin: 0 0 1.4rem; }
+
+  @media screen and (max-width: 749px) {
+    #custom-editoriale-{{ section.id }} {
+      padding: 4rem 2.4rem;
+    }
+    #custom-editoriale-{{ section.id }} .custom-editoriale__wrap {
+      grid-template-columns: 1fr;
+      gap: 2.8rem;
+    }
+    #custom-editoriale-{{ section.id }} .custom-editoriale__media { order: 1; }
+    #custom-editoriale-{{ section.id }} .custom-editoriale__testo { order: 2; }
+  }
+{%- endstyle -%}
+
+<section id="custom-editoriale-{{ section.id }}">
+  <div class="custom-editoriale__wrap">
+    <div class="custom-editoriale__media">
+      {%- if section.settings.immagine_asset != blank -%}
+        <img
+          class="custom-editoriale__img"
+          src="{{ section.settings.immagine_asset | asset_url }}"
+          alt="{{ section.settings.titolo | escape }}"
+          width="1600"
+          height="1200"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </div>
+    <div class="custom-editoriale__testo">
+      {%- if section.settings.sopratitolo != blank -%}
+        <p class="custom-editoriale__sopratitolo">{{ section.settings.sopratitolo }}</p>
+      {%- endif -%}
+      {%- if section.settings.titolo != blank -%}
+        <h2 class="custom-editoriale__titolo">{{ section.settings.titolo }}</h2>
+      {%- endif -%}
+      {%- if section.settings.testo != blank -%}
+        <div class="custom-editoriale__corpo">{{ section.settings.testo }}</div>
+      {%- endif -%}
+      {%- if section.settings.testo_pulsante != blank and section.settings.link_pulsante != blank -%}
+        <a href="{{ section.settings.link_pulsante }}" class="custom-pulsante custom-pulsante--pieno">
+          {{ section.settings.testo_pulsante }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blocco editoriale",
+  "tag": "section",
+  "class": "custom-editoriale",
+  "settings": [
+    {
+      "type": "text",
+      "id": "immagine_asset",
+      "label": "Nome file immagine (in /assets)",
+      "default": "stock-editoriale.jpg"
+    },
+    {
+      "type": "select",
+      "id": "posizione_immagine",
+      "label": "Posizione dell'immagine",
+      "options": [
+        { "value": "sinistra", "label": "A sinistra" },
+        { "value": "destra", "label": "A destra" }
+      ],
+      "default": "sinistra"
+    },
+    {
+      "type": "color",
+      "id": "colore_sfondo",
+      "label": "Colore di sfondo",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "sopratitolo",
+      "label": "Sopratitolo",
+      "default": "La nostra storia"
+    },
+    {
+      "type": "text",
+      "id": "titolo",
+      "label": "Titolo",
+      "default": "Una piccola edicola, mille storie da raccontare"
+    },
+    {
+      "type": "richtext",
+      "id": "testo",
+      "label": "Testo",
+      "default": "<p>Dal mattino presto, tra profumo di carta fresca e copertine appena arrivate, l'Edicola di Cele è il posto dove la giornata comincia con una buona lettura. Selezioniamo riviste, libri e cartoleria con la cura di chi ama gli oggetti fatti bene.</p>"
+    },
+    {
+      "type": "text",
+      "id": "testo_pulsante",
+      "label": "Testo del pulsante",
+      "default": "Scopri di più"
+    },
+    {
+      "type": "url",
+      "id": "link_pulsante",
+      "label": "Link del pulsante"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blocco editoriale"
+    }
+  ]
+}
+{% endschema %}

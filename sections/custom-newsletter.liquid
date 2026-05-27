@@ -1,0 +1,175 @@
+{%- comment -%}
+  custom-newsletter.liquid
+  Iscrizione newsletter con form cliente di Shopify (tag form 'customer').
+  Estetica editoriale, centrata, fondo a tinta unita configurabile.
+{%- endcomment -%}
+
+{%- style -%}
+  #custom-newsletter-{{ section.id }} {
+    background-color: {{ section.settings.colore_sfondo }};
+    padding: 6.5rem 5rem;
+    text-align: center;
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__wrap {
+    max-width: 58rem;
+    margin: 0 auto;
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__sopratitolo {
+    font-family: var(--font-corpo);
+    font-size: 1.2rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--colore-accento);
+    margin: 0 0 1rem;
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__titolo {
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 4vw, 4rem);
+    line-height: 1.12;
+    color: {{ section.settings.colore_testo }};
+    margin: 0 0 1.4rem;
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__testo {
+    font-family: var(--font-corpo);
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: {{ section.settings.colore_testo }};
+    opacity: 0.85;
+    margin: 0 0 3rem;
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__form {
+    display: flex;
+    gap: 1rem;
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__input {
+    flex: 1 1 auto;
+    font-family: var(--font-corpo);
+    font-size: 1.5rem;
+    padding: 1.3rem 1.6rem;
+    border: 0.1rem solid var(--colore-secondario);
+    background-color: var(--colore-sfondo);
+    color: var(--colore-testo);
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__input:focus {
+    outline: none;
+    border-color: var(--colore-accento);
+  }
+  #custom-newsletter-{{ section.id }} .custom-newsletter__messaggio {
+    font-family: var(--font-corpo);
+    font-size: 1.4rem;
+    margin: 1.6rem 0 0;
+    color: var(--colore-primario);
+  }
+
+  @media screen and (max-width: 749px) {
+    #custom-newsletter-{{ section.id }} { padding: 4.5rem 2.4rem; }
+    #custom-newsletter-{{ section.id }} .custom-newsletter__form { flex-direction: column; }
+  }
+{%- endstyle -%}
+
+<section id="custom-newsletter-{{ section.id }}">
+  <div class="custom-newsletter__wrap">
+    {%- if section.settings.sopratitolo != blank -%}
+      <p class="custom-newsletter__sopratitolo">{{ section.settings.sopratitolo }}</p>
+    {%- endif -%}
+    {%- if section.settings.titolo != blank -%}
+      <h2 class="custom-newsletter__titolo">{{ section.settings.titolo }}</h2>
+    {%- endif -%}
+    {%- if section.settings.testo != blank -%}
+      <p class="custom-newsletter__testo">{{ section.settings.testo }}</p>
+    {%- endif -%}
+
+    {%- form 'customer', class: 'custom-newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="Newsletter-{{ section.id }}">{{ 'newsletter.label' | t }}</label>
+      <input
+        id="Newsletter-{{ section.id }}"
+        class="custom-newsletter__input"
+        type="email"
+        name="contact[email]"
+        value="{{ form.email }}"
+        aria-required="true"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="email"
+        placeholder="{{ section.settings.placeholder }}"
+        required
+      >
+      <button type="submit" class="custom-pulsante custom-pulsante--pieno" name="commit">
+        {{ section.settings.testo_pulsante }}
+      </button>
+    {%- endform -%}
+
+    {%- if form.posted_successfully? -%}
+      <p class="custom-newsletter__messaggio">{{ section.settings.messaggio_grazie }}</p>
+    {%- elsif form.errors -%}
+      <p class="custom-newsletter__messaggio">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "class": "custom-newsletter",
+  "settings": [
+    {
+      "type": "color",
+      "id": "colore_sfondo",
+      "label": "Colore di sfondo",
+      "default": "#1f3a4d"
+    },
+    {
+      "type": "color",
+      "id": "colore_testo",
+      "label": "Colore del testo",
+      "default": "#f3eee4"
+    },
+    {
+      "type": "text",
+      "id": "sopratitolo",
+      "label": "Sopratitolo",
+      "default": "Resta aggiornato"
+    },
+    {
+      "type": "text",
+      "id": "titolo",
+      "label": "Titolo",
+      "default": "Le novità dell'edicola, nella tua casella"
+    },
+    {
+      "type": "text",
+      "id": "testo",
+      "label": "Testo",
+      "default": "Iscriviti e ricevi in anteprima nuovi arrivi, consigli di lettura e idee regalo."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Testo segnaposto del campo email",
+      "default": "La tua email"
+    },
+    {
+      "type": "text",
+      "id": "testo_pulsante",
+      "label": "Testo del pulsante",
+      "default": "Iscrivimi"
+    },
+    {
+      "type": "text",
+      "id": "messaggio_grazie",
+      "label": "Messaggio dopo l'iscrizione",
+      "default": "Grazie! Ti abbiamo aggiunto alla nostra lista."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

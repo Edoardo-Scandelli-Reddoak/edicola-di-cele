@@ -1,0 +1,186 @@
+{%- comment -%}
+  custom-vetrina-prodotti.liquid
+  Vetrina di prodotti in evidenza per la homepage "Edicola di Cele".
+  Ogni prodotto è un blocco con immagine (file in /assets), titolo, prezzo e link.
+  Estetica editoriale: griglia pulita, card su fondo crema, tipografia The Seasons.
+{%- endcomment -%}
+
+{%- liquid
+  assign colonne = section.settings.colonne_desktop | default: 4
+-%}
+
+{%- style -%}
+  #custom-vetrina-{{ section.id }} {
+    background-color: var(--colore-sfondo);
+    padding: 6rem 5rem;
+  }
+  #custom-vetrina-{{ section.id }} .custom-vetrina__intestazione {
+    text-align: center;
+    max-width: 60rem;
+    margin: 0 auto 4.5rem;
+  }
+  #custom-vetrina-{{ section.id }} .custom-vetrina__sopratitolo {
+    font-family: var(--font-corpo);
+    font-size: 1.2rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--colore-accento);
+    margin: 0 0 1rem;
+  }
+  #custom-vetrina-{{ section.id }} .custom-vetrina__titolo {
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 4.5vw, 4.4rem);
+    line-height: 1.1;
+    color: var(--colore-primario);
+    margin: 0;
+  }
+  #custom-vetrina-{{ section.id }} .custom-vetrina__griglia {
+    display: grid;
+    grid-template-columns: repeat({{ colonne }}, 1fr);
+    gap: 3rem 2.4rem;
+  }
+  #custom-vetrina-{{ section.id }} .custom-vetrina__azioni {
+    text-align: center;
+    margin-top: 4.5rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    #custom-vetrina-{{ section.id }} .custom-vetrina__griglia {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media screen and (max-width: 749px) {
+    #custom-vetrina-{{ section.id }} {
+      padding: 4rem 2.4rem;
+    }
+    #custom-vetrina-{{ section.id }} .custom-vetrina__griglia {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.4rem 1.4rem;
+    }
+  }
+{%- endstyle -%}
+
+<section id="custom-vetrina-{{ section.id }}">
+  {%- if section.settings.sopratitolo != blank or section.settings.titolo != blank -%}
+    <div class="custom-vetrina__intestazione">
+      {%- if section.settings.sopratitolo != blank -%}
+        <p class="custom-vetrina__sopratitolo">{{ section.settings.sopratitolo }}</p>
+      {%- endif -%}
+      {%- if section.settings.titolo != blank -%}
+        <h2 class="custom-vetrina__titolo">{{ section.settings.titolo }}</h2>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="custom-vetrina__griglia">
+    {%- for block in section.blocks -%}
+      {% render 'custom-card-prodotto',
+        immagine: block.settings.immagine_asset,
+        titolo: block.settings.titolo,
+        prezzo: block.settings.prezzo,
+        link: block.settings.link,
+        etichetta: block.settings.etichetta
+      %}
+    {%- endfor -%}
+  </div>
+
+  {%- if section.settings.testo_pulsante != blank and section.settings.link_pulsante != blank -%}
+    <div class="custom-vetrina__azioni">
+      <a href="{{ section.settings.link_pulsante }}" class="custom-pulsante custom-pulsante--bordato">
+        {{ section.settings.testo_pulsante }}
+      </a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Vetrina prodotti",
+  "tag": "section",
+  "class": "custom-vetrina-prodotti",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sopratitolo",
+      "label": "Sopratitolo",
+      "default": "In edicola questa settimana"
+    },
+    {
+      "type": "text",
+      "id": "titolo",
+      "label": "Titolo",
+      "default": "Le novità da sfogliare"
+    },
+    {
+      "type": "range",
+      "id": "colonne_desktop",
+      "label": "Colonne su desktop",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "testo_pulsante",
+      "label": "Testo del pulsante",
+      "default": "Vedi tutti i prodotti"
+    },
+    {
+      "type": "url",
+      "id": "link_pulsante",
+      "label": "Link del pulsante"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "prodotto",
+      "name": "Prodotto",
+      "settings": [
+        {
+          "type": "text",
+          "id": "immagine_asset",
+          "label": "Nome file immagine (in /assets)",
+          "info": "Es. stock-romanzo.jpg — carica l'immagine tra gli asset del tema.",
+          "default": "stock-romanzo.jpg"
+        },
+        {
+          "type": "text",
+          "id": "titolo",
+          "label": "Titolo del prodotto",
+          "default": "Nome prodotto"
+        },
+        {
+          "type": "text",
+          "id": "prezzo",
+          "label": "Prezzo (testo)",
+          "default": "€ 0,00"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link alla scheda prodotto"
+        },
+        {
+          "type": "text",
+          "id": "etichetta",
+          "label": "Etichetta (opzionale)",
+          "info": "Es. Novità, Consigliato. Lascia vuoto per nasconderla."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vetrina prodotti",
+      "blocks": [
+        { "type": "prodotto" },
+        { "type": "prodotto" },
+        { "type": "prodotto" },
+        { "type": "prodotto" }
+      ]
+    }
+  ]
+}
+{% endschema %}

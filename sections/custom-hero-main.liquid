@@ -1,0 +1,268 @@
+{%- comment -%}
+  custom-hero-main.liquid
+  Sezione hero principale del brand "Edicola di Cele".
+  Estetica editoriale-contemporanea: immagine protagonista, testo sovrapposto,
+  tipografia The Seasons per il titolo. Tutti i contenuti configurabili da editor.
+{%- endcomment -%}
+
+{%- comment -%} Carica i font del brand (una sola volta) {%- endcomment -%}
+{% render 'custom-fonts' %}
+
+{%- comment -%} Mappa l'altezza scelta a un valore CSS {%- endcomment -%}
+{%- liquid
+  case section.settings.altezza
+    when 'media'
+      assign altezza_css = '60vh'
+    when 'grande'
+      assign altezza_css = '80vh'
+    when 'schermo'
+      assign altezza_css = '100vh'
+    else
+      assign altezza_css = '70vh'
+  endcase
+
+  comment
+  # Immagine di sfondo: usa il selettore immagine se impostato,
+  # altrimenti ricade su un file in /assets (così la hero è già popolata).
+  endcomment
+  if section.settings.immagine_sfondo
+    assign url_sfondo = section.settings.immagine_sfondo | image_url: width: 2400
+    assign ha_immagine = true
+  elsif section.settings.immagine_asset_fallback != blank
+    assign url_sfondo = section.settings.immagine_asset_fallback | asset_url
+    assign ha_immagine = true
+  else
+    assign ha_immagine = false
+  endif
+-%}
+
+{%- style -%}
+  #custom-hero-{{ section.id }} {
+    position: relative;
+    display: flex;
+    align-items: {% if section.settings.posizione_verticale == 'alto' %}flex-start{% elsif section.settings.posizione_verticale == 'basso' %}flex-end{% else %}center{% endif %};
+    justify-content: {% if section.settings.allineamento == 'centro' %}center{% elsif section.settings.allineamento == 'destra' %}flex-end{% else %}flex-start{% endif %};
+    min-height: {{ altezza_css }};
+    padding: 6rem 5rem;
+    background-color: var(--colore-sfondo);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--colore-testo);
+    opacity: {{ section.settings.opacita_overlay | divided_by: 100.0 }};
+    pointer-events: none;
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__contenuto {
+    position: relative;
+    z-index: 1;
+    max-width: 62rem;
+    text-align: {% if section.settings.allineamento == 'centro' %}center{% elsif section.settings.allineamento == 'destra' %}right{% else %}left{% endif %};
+    color: {% if ha_immagine %}{{ section.settings.colore_testo_su_immagine }}{% else %}var(--colore-primario){% endif %};
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__sopratitolo {
+    font-family: var(--font-corpo);
+    font-size: 1.3rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin: 0 0 1.6rem;
+    opacity: 0.85;
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__titolo {
+    font-family: var(--font-titoli);
+    font-weight: 300;
+    font-size: clamp(3.6rem, 7vw, 7.2rem);
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__testo {
+    font-family: var(--font-corpo);
+    font-size: 1.7rem;
+    line-height: 1.6;
+    margin: 2rem 0 0;
+    max-width: 48rem;
+    {% if section.settings.allineamento == 'centro' %}margin-left: auto; margin-right: auto;{% endif %}
+    {% if section.settings.allineamento == 'destra' %}margin-left: auto;{% endif %}
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__pulsante {
+    display: inline-block;
+    margin-top: 3rem;
+    padding: 1.4rem 3.2rem;
+    font-family: var(--font-corpo);
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--colore-sfondo);
+    background-color: var(--colore-accento);
+    border: 0.1rem solid var(--colore-accento);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  #custom-hero-{{ section.id }} .custom-hero__pulsante:hover {
+    background-color: transparent;
+    color: var(--colore-accento);
+  }
+
+  @media screen and (max-width: 749px) {
+    #custom-hero-{{ section.id }} {
+      padding: 4rem 2.4rem;
+      min-height: {{ altezza_css }};
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="custom-hero-{{ section.id }}"
+  {% if ha_immagine %}style="background-image: url('{{ url_sfondo }}');"{% endif %}
+>
+  {%- if ha_immagine and section.settings.opacita_overlay > 0 -%}
+    <div class="custom-hero__overlay"></div>
+  {%- endif -%}
+
+  <div class="custom-hero__contenuto">
+    {%- if section.settings.sopratitolo != blank -%}
+      <p class="custom-hero__sopratitolo">{{ section.settings.sopratitolo }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.titolo != blank -%}
+      <h2 class="custom-hero__titolo">{{ section.settings.titolo }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.testo != blank -%}
+      <div class="custom-hero__testo">{{ section.settings.testo }}</div>
+    {%- endif -%}
+
+    {%- if section.settings.testo_pulsante != blank and section.settings.link_pulsante != blank -%}
+      <a href="{{ section.settings.link_pulsante }}" class="custom-hero__pulsante">
+        {{ section.settings.testo_pulsante }}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero principale",
+  "tag": "section",
+  "class": "custom-hero-main",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Immagine"
+    },
+    {
+      "type": "image_picker",
+      "id": "immagine_sfondo",
+      "label": "Immagine di sfondo"
+    },
+    {
+      "type": "text",
+      "id": "immagine_asset_fallback",
+      "label": "Immagine di riserva (file in /assets)",
+      "info": "Usata se non scegli un'immagine qui sopra. Es. stock-hero.jpg",
+      "default": "stock-hero.jpg"
+    },
+    {
+      "type": "range",
+      "id": "opacita_overlay",
+      "label": "Opacità velo scuro sull'immagine",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "color",
+      "id": "colore_testo_su_immagine",
+      "label": "Colore testo (quando c'è l'immagine)",
+      "default": "#f3eee4"
+    },
+    {
+      "type": "header",
+      "content": "Contenuto"
+    },
+    {
+      "type": "text",
+      "id": "sopratitolo",
+      "label": "Sopratitolo",
+      "default": "Edicola di Cele"
+    },
+    {
+      "type": "text",
+      "id": "titolo",
+      "label": "Titolo",
+      "default": "Carta, stampe e storie da sfogliare"
+    },
+    {
+      "type": "richtext",
+      "id": "testo",
+      "label": "Testo descrittivo",
+      "default": "<p>Una selezione curata di cartoleria, illustrazioni e libri indipendenti.</p>"
+    },
+    {
+      "type": "text",
+      "id": "testo_pulsante",
+      "label": "Testo del pulsante",
+      "default": "Scopri il catalogo"
+    },
+    {
+      "type": "url",
+      "id": "link_pulsante",
+      "label": "Link del pulsante"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "altezza",
+      "label": "Altezza della sezione",
+      "options": [
+        { "value": "media", "label": "Media" },
+        { "value": "grande", "label": "Grande" },
+        { "value": "schermo", "label": "Schermo intero" }
+      ],
+      "default": "grande"
+    },
+    {
+      "type": "select",
+      "id": "allineamento",
+      "label": "Allineamento orizzontale del testo",
+      "options": [
+        { "value": "sinistra", "label": "Sinistra" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "destra", "label": "Destra" }
+      ],
+      "default": "sinistra"
+    },
+    {
+      "type": "select",
+      "id": "posizione_verticale",
+      "label": "Posizione verticale del testo",
+      "options": [
+        { "value": "alto", "label": "In alto" },
+        { "value": "centro", "label": "Al centro" },
+        { "value": "basso", "label": "In basso" }
+      ],
+      "default": "centro"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero principale"
+    }
+  ]
+}
+{% endschema %}

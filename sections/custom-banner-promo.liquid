@@ -1,0 +1,190 @@
+{%- comment -%}
+  custom-banner-promo.liquid
+  Banner promozionale a tutta larghezza con immagine di sfondo (file in /assets),
+  velo scuro regolabile, testo sovrapposto e pulsante. Stile editoriale d'impatto.
+{%- endcomment -%}
+
+{%- liquid
+  case section.settings.allineamento
+    when 'sinistra'
+      assign giustifica = 'flex-start'
+      assign testo_align = 'left'
+    when 'destra'
+      assign giustifica = 'flex-end'
+      assign testo_align = 'right'
+    else
+      assign giustifica = 'center'
+      assign testo_align = 'center'
+  endcase
+-%}
+
+{%- style -%}
+  #custom-banner-{{ section.id }} {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: {{ giustifica }};
+    min-height: {{ section.settings.altezza }}px;
+    padding: 5rem;
+    {% if section.settings.immagine_asset != blank %}
+      background-image: url('{{ section.settings.immagine_asset | asset_url }}');
+    {% else %}
+      background-color: var(--colore-primario);
+    {% endif %}
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+  #custom-banner-{{ section.id }} .custom-banner__velo {
+    position: absolute;
+    inset: 0;
+    background-color: var(--colore-primario);
+    opacity: {{ section.settings.opacita_velo | divided_by: 100.0 }};
+  }
+  #custom-banner-{{ section.id }} .custom-banner__contenuto {
+    position: relative;
+    z-index: 1;
+    max-width: 56rem;
+    text-align: {{ testo_align }};
+    color: {{ section.settings.colore_testo }};
+  }
+  #custom-banner-{{ section.id }} .custom-banner__sopratitolo {
+    font-family: var(--font-corpo);
+    font-size: 1.2rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin: 0 0 1.4rem;
+    opacity: 0.9;
+  }
+  #custom-banner-{{ section.id }} .custom-banner__titolo {
+    font-family: var(--font-titoli);
+    font-weight: 400;
+    font-size: clamp(3rem, 5.5vw, 5.6rem);
+    line-height: 1.08;
+    margin: 0;
+  }
+  #custom-banner-{{ section.id }} .custom-banner__testo {
+    font-family: var(--font-corpo);
+    font-size: 1.6rem;
+    line-height: 1.6;
+    margin: 1.8rem 0 0;
+  }
+  #custom-banner-{{ section.id }} .custom-pulsante { margin-top: 2.8rem; }
+
+  @media screen and (max-width: 749px) {
+    #custom-banner-{{ section.id }} {
+      padding: 4rem 2.4rem;
+      justify-content: center;
+    }
+    #custom-banner-{{ section.id }} .custom-banner__contenuto { text-align: center; }
+  }
+{%- endstyle -%}
+
+<section id="custom-banner-{{ section.id }}">
+  {%- if section.settings.opacita_velo > 0 -%}
+    <div class="custom-banner__velo"></div>
+  {%- endif -%}
+  <div class="custom-banner__contenuto">
+    {%- if section.settings.sopratitolo != blank -%}
+      <p class="custom-banner__sopratitolo">{{ section.settings.sopratitolo }}</p>
+    {%- endif -%}
+    {%- if section.settings.titolo != blank -%}
+      <h2 class="custom-banner__titolo">{{ section.settings.titolo }}</h2>
+    {%- endif -%}
+    {%- if section.settings.testo != blank -%}
+      <p class="custom-banner__testo">{{ section.settings.testo }}</p>
+    {%- endif -%}
+    {%- if section.settings.testo_pulsante != blank and section.settings.link_pulsante != blank -%}
+      <a href="{{ section.settings.link_pulsante }}" class="custom-pulsante custom-pulsante--pieno">
+        {{ section.settings.testo_pulsante }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner promozionale",
+  "tag": "section",
+  "class": "custom-banner-promo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "immagine_asset",
+      "label": "Nome file immagine (in /assets)",
+      "default": "stock-banner.jpg"
+    },
+    {
+      "type": "range",
+      "id": "altezza",
+      "label": "Altezza del banner",
+      "min": 320,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "opacita_velo",
+      "label": "Opacità velo scuro",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "colore_testo",
+      "label": "Colore del testo",
+      "default": "#f3eee4"
+    },
+    {
+      "type": "select",
+      "id": "allineamento",
+      "label": "Allineamento del testo",
+      "options": [
+        { "value": "sinistra", "label": "Sinistra" },
+        { "value": "centro", "label": "Centro" },
+        { "value": "destra", "label": "Destra" }
+      ],
+      "default": "sinistra"
+    },
+    {
+      "type": "text",
+      "id": "sopratitolo",
+      "label": "Sopratitolo",
+      "default": "Idee regalo"
+    },
+    {
+      "type": "text",
+      "id": "titolo",
+      "label": "Titolo",
+      "default": "Pensieri di carta, da regalare"
+    },
+    {
+      "type": "text",
+      "id": "testo",
+      "label": "Testo",
+      "default": "Cartoline, segnalibri e piccole sorprese per chi ami."
+    },
+    {
+      "type": "text",
+      "id": "testo_pulsante",
+      "label": "Testo del pulsante",
+      "default": "Scopri le idee regalo"
+    },
+    {
+      "type": "url",
+      "id": "link_pulsante",
+      "label": "Link del pulsante"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner promozionale"
+    }
+  ]
+}
+{% endschema %}

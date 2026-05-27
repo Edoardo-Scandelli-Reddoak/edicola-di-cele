@@ -1,0 +1,34 @@
+{%- comment -%}
+  custom-card-prodotto.liquid
+  Card prodotto riutilizzabile per le sezioni custom della homepage.
+  Gli stili (.card-prodotto) vivono in assets/base.css.
+
+  Parametri accettati (tutti opzionali tranne titolo):
+    immagine   -> nome file immagine in /assets (es. "stock-romanzo.jpg")
+    titolo     -> nome del prodotto
+    prezzo     -> testo prezzo già formattato (es. "€ 14,90")
+    link       -> URL della scheda prodotto
+    etichetta  -> piccola etichetta in alto (es. "Novità"); vuota = nascosta
+{%- endcomment -%}
+<a class="card-prodotto" {% if link != blank %}href="{{ link }}"{% else %}href="#"{% endif %}>
+  <div class="card-prodotto__media">
+    {%- if immagine != blank -%}
+      <img
+        src="{{ immagine | asset_url }}"
+        alt="{{ titolo | escape }}"
+        width="800"
+        height="800"
+        loading="lazy"
+      >
+    {%- endif -%}
+    {%- if etichetta != blank -%}
+      <span class="card-prodotto__etichetta">{{ etichetta }}</span>
+    {%- endif -%}
+  </div>
+  <div class="card-prodotto__info">
+    <h3 class="card-prodotto__titolo">{{ titolo }}</h3>
+    {%- if prezzo != blank -%}
+      <span class="card-prodotto__prezzo">{{ prezzo }}</span>
+    {%- endif -%}
+  </div>
+</a>

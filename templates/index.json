@@ -1,0 +1,255 @@
+{
+  "sections": {
+    "custom_hero_main": {
+      "type": "custom-hero-main",
+      "settings": {
+        "immagine_asset_fallback": "stock-hero.jpg",
+        "opacita_overlay": 45,
+        "colore_testo_su_immagine": "#f3eee4",
+        "sopratitolo": "Edicola di Cele",
+        "titolo": "Carta, stampe e storie da sfogliare",
+        "testo": "<p>Una selezione curata di riviste, libri e cartoleria, scelti con la cura di chi ama gli oggetti fatti bene.</p>",
+        "testo_pulsante": "Scopri il catalogo",
+        "link_pulsante": "shopify://collections/all",
+        "altezza": "grande",
+        "allineamento": "sinistra",
+        "posizione_verticale": "centro"
+      }
+    },
+    "custom_categorie": {
+      "type": "custom-categorie",
+      "blocks": {
+        "cat-1": {
+          "type": "categoria",
+          "settings": {
+            "immagine_asset": "stock-cat-riviste.jpg",
+            "titolo": "Riviste & Periodici",
+            "link": "/search?q=riviste&type=product"
+          }
+        },
+        "cat-2": {
+          "type": "categoria",
+          "settings": {
+            "immagine_asset": "stock-cat-libri.jpg",
+            "titolo": "Libri",
+            "link": "/search?q=libri&type=product"
+          }
+        },
+        "cat-3": {
+          "type": "categoria",
+          "settings": {
+            "immagine_asset": "stock-cat-cartoleria.jpg",
+            "titolo": "Cartoleria",
+            "link": "/search?q=cartoleria&type=product"
+          }
+        },
+        "cat-4": {
+          "type": "categoria",
+          "settings": {
+            "immagine_asset": "stock-cat-cartoline.jpg",
+            "titolo": "Cartoline & Stampe",
+            "link": "/search?q=stampe&type=product"
+          }
+        },
+        "cat-5": {
+          "type": "categoria",
+          "settings": {
+            "immagine_asset": "stock-cat-gadget.jpg",
+            "titolo": "Idee Regalo",
+            "link": "/search?q=regalo&type=product"
+          }
+        }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3", "cat-4", "cat-5"],
+      "settings": {
+        "sopratitolo": "Esplora",
+        "titolo": "I nostri reparti"
+      }
+    },
+    "custom_vetrina": {
+      "type": "custom-vetrina-prodotti",
+      "blocks": {
+        "prod-1": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-rivista-arte.jpg",
+            "titolo": "Rivista d'Arte — Primavera",
+            "prezzo": "€ 8,50",
+            "link": "/products/rivista-arte",
+            "etichetta": "Novità"
+          }
+        },
+        "prod-2": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-settimanale.jpg",
+            "titolo": "Settimanale di Attualità",
+            "prezzo": "€ 3,00",
+            "link": "/products/settimanale",
+            "etichetta": ""
+          }
+        },
+        "prod-3": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-romanzo.jpg",
+            "titolo": "Romanzo del Mese",
+            "prezzo": "€ 14,90",
+            "link": "/products/romanzo-del-mese",
+            "etichetta": "Consigliato"
+          }
+        },
+        "prod-4": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-guida.jpg",
+            "titolo": "Guida Illustrata della Città",
+            "prezzo": "€ 19,00",
+            "link": "/products/guida-illustrata",
+            "etichetta": ""
+          }
+        },
+        "prod-5": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-quaderno.jpg",
+            "titolo": "Quaderno a Righe",
+            "prezzo": "€ 9,50",
+            "link": "/products/quaderno-righe",
+            "etichetta": ""
+          }
+        },
+        "prod-6": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-penne.jpg",
+            "titolo": "Set di Matite Colorate",
+            "prezzo": "€ 6,90",
+            "link": "/products/set-matite",
+            "etichetta": ""
+          }
+        },
+        "prod-7": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-agenda.jpg",
+            "titolo": "Agenda Settimanale 2026",
+            "prezzo": "€ 16,00",
+            "link": "/products/agenda-2026",
+            "etichetta": ""
+          }
+        },
+        "prod-8": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-cartolina.jpg",
+            "titolo": "Cartolina Illustrata",
+            "prezzo": "€ 1,50",
+            "link": "/products/cartolina-vedute",
+            "etichetta": ""
+          }
+        },
+        "prod-9": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-stampa.jpg",
+            "titolo": "Stampa Botanica A4",
+            "prezzo": "€ 12,00",
+            "link": "/products/stampa-botanica",
+            "etichetta": "Novità"
+          }
+        },
+        "prod-10": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-segnalibro.jpg",
+            "titolo": "Segnalibro Artigianale",
+            "prezzo": "€ 4,50",
+            "link": "/products/segnalibro",
+            "etichetta": ""
+          }
+        },
+        "prod-11": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-totebag.jpg",
+            "titolo": "Tote Bag in Cotone",
+            "prezzo": "€ 12,90",
+            "link": "/products/tote-bag",
+            "etichetta": ""
+          }
+        },
+        "prod-12": {
+          "type": "prodotto",
+          "settings": {
+            "immagine_asset": "stock-calamita.jpg",
+            "titolo": "Calamita Souvenir",
+            "prezzo": "€ 3,50",
+            "link": "/products/calamita-souvenir",
+            "etichetta": ""
+          }
+        }
+      },
+      "block_order": [
+        "prod-1", "prod-2", "prod-3", "prod-4", "prod-5", "prod-6",
+        "prod-7", "prod-8", "prod-9", "prod-10", "prod-11", "prod-12"
+      ],
+      "settings": {
+        "sopratitolo": "In edicola questa settimana",
+        "titolo": "Le novità da sfogliare",
+        "colonne_desktop": 4,
+        "testo_pulsante": "Vedi tutti i prodotti",
+        "link_pulsante": "shopify://collections/all"
+      }
+    },
+    "custom_editoriale": {
+      "type": "custom-editoriale",
+      "settings": {
+        "immagine_asset": "stock-editoriale.jpg",
+        "posizione_immagine": "sinistra",
+        "colore_sfondo": "#ffffff",
+        "sopratitolo": "La nostra storia",
+        "titolo": "Una piccola edicola, mille storie da raccontare",
+        "testo": "<p>Dal mattino presto, tra profumo di carta fresca e copertine appena arrivate, l'Edicola di Cele è il posto dove la giornata comincia con una buona lettura.</p><p>Selezioniamo riviste, libri e cartoleria con la cura di chi ama gli oggetti fatti bene: poche cose, scelte una a una.</p>",
+        "testo_pulsante": "Scopri di più",
+        "link_pulsante": "shopify://collections/all"
+      }
+    },
+    "custom_banner": {
+      "type": "custom-banner-promo",
+      "settings": {
+        "immagine_asset": "stock-banner.jpg",
+        "altezza": 480,
+        "opacita_velo": 45,
+        "colore_testo": "#f3eee4",
+        "allineamento": "sinistra",
+        "sopratitolo": "Idee regalo",
+        "titolo": "Pensieri di carta, da regalare",
+        "testo": "Cartoline, segnalibri e piccole sorprese per chi ami.",
+        "testo_pulsante": "Scopri le idee regalo",
+        "link_pulsante": "/search?q=regalo&type=product"
+      }
+    },
+    "custom_newsletter": {
+      "type": "custom-newsletter",
+      "settings": {
+        "colore_sfondo": "#1f3a4d",
+        "colore_testo": "#f3eee4",
+        "sopratitolo": "Resta aggiornato",
+        "titolo": "Le novità dell'edicola, nella tua casella",
+        "testo": "Iscriviti e ricevi in anteprima nuovi arrivi, consigli di lettura e idee regalo.",
+        "placeholder": "La tua email",
+        "testo_pulsante": "Iscrivimi",
+        "messaggio_grazie": "Grazie! Ti abbiamo aggiunto alla nostra lista."
+      }
+    }
+  },
+  "order": [
+    "custom_hero_main",
+    "custom_categorie",
+    "custom_vetrina",
+    "custom_editoriale",
+    "custom_banner",
+    "custom_newsletter"
+  ]
+}
